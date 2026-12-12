@@ -1,0 +1,523 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\co}{\mathrm c}
+\newcommand{\frob}{\mathrm{HS}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\vk}[1]{\lvert #1\rangle\!\rangle}
+\newcommand{\vb}[1]{\langle\!\langle #1\rvert}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sdp}{\mathrm{SDP}}
+\newcommand{\PP}{\Pi_2^{\mathrm P}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sg}{\sigma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\hypersetup{pdftitle={The first loss of relative entropy under quantum Markov evolution},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The first loss of relative entropy under quantum Markov evolution\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+13 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+
+How rapidly does a quantum channel begin to erase distinguishability when the two inputs have the same marginal on an arbitrary quantum memory? We compute the first nonzero term of the optimal loss for finite-dimensional Lindblad evolution, including analytic time dependence. Give each jump weight one and each time derivative in the interaction picture weight two. The power is the first weight at which the span of products contains every matrix with image in some fixed line. The coefficient is a finite semidefinite program on the successive orthogonal differences of these spans. A driven two-level atom shows why the calculation needs directions of weight higher than the first sufficient weight. A four-state example has a nonzero half-integer correction. For sparsely specified Pauli generators the power has a sharp complexity transition, and at one fixed positive time even the normalized logarithmic loss is hard to approximate. These results address the noncommuting and succinct-generator questions following Sandhu's formula for Weyl jumps.
+
+\section{The information lost in a short time}
+
+Consider a two-level atom with a single decay channel $\ket0\bra1$. With no drive it relaxes to the ground state, yet for every finite time the fraction of relative entropy retained in the worst case has supremum one. Turn on the constant Hamiltonian $\nu X/2$, where $X$ exchanges the levels. With unit decay rate the smallest fraction lost is now
+\[
+                       \frac{\nu^2}{12}t^3+O(t^{7/2}).
+\]
+A different experiment with the same Hamiltonian and a dephasing jump $Z$ gives $4\nu^2t^4/3+O(t^{9/2})$. Both the order of the jumps and the times at which they occur matter. Here $\nu$ is fixed and nonzero in both driven examples. We will derive a common formula for these laws.
+
+Let $\cH=\C^d$, $d\ge2$. Write $D(\rho\Vert\sigma)=\Tr\rho(\log\rho-\log\sigma)$ for Umegaki relative entropy, with value infinity unless the support of $\rho$ is contained in that of $\sigma$. For a channel $\cN$ on $\cH$ set $\cN_R=\id_R\otimes\cN$ and define
+\begin{equation}\label{eq:def}
+ \beta(\cN)=1-\sup_{\rho_R=\sigma_R}
+       \frac{D(\cN_R\rho\Vert\cN_R\sigma)}{D(\rho\Vert\sigma)} .
+\end{equation}
+The supremum ranges over all finite memories $R$ and joint states on $R\otimes\cH$ with positive finite denominator. The marginal on the noisy system can vary. In particular the two states can be arbitrarily close. The quantity $\beta$ is the uniform fractional loss.
+
+Hirche, George, Nuradha and Wilde \cite[Sections 3 and 9]{HGNW} studied this coefficient alongside the conditional version, where the memory marginals may differ and their relative entropy is subtracted from both divergences. Sandhu \cite[Theorem 2.3]{San} proved that the two losses coincide, identified them with a Choi matrix optimization, and treated compound Poisson noise in a Weyl basis by shortest words \cite[Theorem 10.2]{San}. Sandhu identifies general noncommuting prefactors and the complexity of succinct generators as directions left open by that calculation \cite[Section 12]{San}. A word count by itself misses directions created by the drift. It also misses correlations between different orders of a single trajectory.
+
+We work with the propagator $\cN_t$ from time zero of
+\begin{equation}\label{eq:g}
+ \dot\rho=G(t)\rho+\rho G(t)^*+\sum_{a=1}^m L_a(t)\rho L_a(t)^*,
+ \qquad G+G^*+\sum_a L_a^*L_a=0 .
+\end{equation}
+All coefficients are real analytic on a connected open interval containing zero and the times considered. Time-independent coefficients include every finite-dimensional quantum Markov semigroup. Let $E(0)=I$, $\dot E=G E$. Define the interaction-picture coefficients by
+\[
+ E(s)^{-1} L_a(s) E(s)=\sum_{j\ge0}s^j D_{aj}.
+\]
+The series is needed only near zero. Give $D_{aj}$ weight $1+2j$. Let $V_n$ be the span of all ordered products of total weight at most $n$, including $I$ of weight zero. Put $\cA=\bigcup_n V_n$. This unital matrix algebra is reached at a finite weight. Define
+\begin{equation}\label{eq:f}
+ F_n=\{v\in\cH:\ v x^*\in V_n\ \text{for all }x\in\cH\},
+ \qquad F=\bigcup_n F_n,\qquad r=\min\{n:F_n\ne0\},
+\end{equation}
+with $\min\varnothing=\infty$. Finding $F_n$ requires testing only the $d$ basis vectors for $x$.
+
+\begin{theorem}\label{th:main}
+If $F=0$ then $\beta(\cN_t)=0$ for every positive time in the interval. Otherwise $\beta(\cN_t)>0$ for every such time, and
+\begin{equation}\label{eq:asym}
+                 \beta(\cN_t)=t^r\bigl(b+O(\sqrt t)\bigr),
+                    \qquad 0<b<\infty .
+\end{equation}
+The number $b$ is given by the finite semidefinite program in Theorem~\ref{th:sdp}. The same power and a second computable leading coefficient apply to the largest probability of a state-independent replacement in the channel.
+
+For constant coefficients the filtration terminates by weight $2d^2-3$. It can be formed by matrix arithmetic without enumerating words. Both leading programs have polynomial size in the explicit matrix description. For an analytic family, once its interaction algebra is known, a finite jet suffices to obtain the formulas. There is no universal jet bound.
+\end{theorem}
+
+Here and below a first exponent or leading coefficient of the loss is intrinsic to the propagator, even when its jump representation is changed. The $O(\sqrt t)$ relative error in \eqref{eq:asym} is sharp. In Section~\ref{sec:four} a primitive semigroup has loss
+\[
+                  \tfrac12 t^2+\frac{2}{\sqrt3}t^{5/2}+O(t^3).
+\]
+All entries of the channel are analytic in this example. The fractional correction comes from optimizing how the replacement state moves with $t$.
+
+For $n$ qubits specified by a list of Pauli jumps, we show in Section~\ref{sec:hard} that deciding $r\le k$ is $\PP$-complete even for unit rates, at most three qubits per jump and at most six jumps meeting each qubit. The hardness persists, in a quantitative form, at a \emph{fixed} positive time independent of $n$. These statements concern classical computation from a description of the dynamics. Access to an unknown channel by experiments is a different model \cite[Section 11]{San}.
+
+\subsection{Related short-time questions}
+
+The support of a trajectory expansion and its description by iterated commutators go back to the support theorems recalled by Fagnola and Mora \cite[Theorems 2 and 3]{FM}. Applying their result with a reference and a maximally entangled initial vector gives the constant-coefficient support used below. For driven relaxation, He \cite{Hejump} studies when every pair of system outputs has overlapping support. In \eqref{eq:def} the required information is finer. We need a full family of rank-one matrices inside the space of Kraus operators and the cost of producing it.
+
+A second distinction concerns the comparison state. In contraction toward a conditional expectation the second state is fixed by projecting the first. He \cite[Theorem 2]{Hepower} proves an odd power law under the hypotheses of convergence to a faithful conditional expectation, using dissipation on centered directions. Both states in \eqref{eq:def} are free subject to one marginal. Even powers can occur, and relaxation can hold with $\beta$ identically zero.
+
+\section{The weighted trajectory matrix}\label{sec:gram}
+
+Identify matrices with $\cH\otimes\cH$ by $\vk{A}=\sum_i A e_i\otimes e_i$, in output--input order. The Choi matrix $J$ of a channel with Kraus matrices $K_j$ is the unnormalized sum $\sum_j\vk{K_j}\vb{K_j}$. Projections of matrix spaces refer to the Hilbert--Schmidt inner product. Set $V_{-1}=F_{-1}=0$ and write
+\[
+ P_n=\operatorname{proj}_{V_n\ominus V_{n-1}},\qquad
+ Q_n=\operatorname{proj}_{F_n\ominus F_{n-1}}.
+\]
+We omit zero summands. All sums in these projections are finite.
+
+Remove the drift from the Choi matrix and scale the result by
+\begin{equation}\label{eq:B}
+ \begin{split}
+ \widetilde J(t)&=(E(t)^{-1}\otimes I)J(t)(E(t)^{-1}\otimes I)^*,\\
+ D(u)&=\sum_n u^nP_n,\qquad
+ B(u)=D(u)^{-1}\widetilde J(u^2)D(u)^{-1}\quad\text{on }\cA .
+ \end{split}
+\end{equation}
+The symbol $D(u)$ for this diagonal operator will always have one real argument.
+
+\begin{lemma}\label{le:B}
+For every positive time $\ran \widetilde J(t)=\cA$. The matrix $B(u)$ extends analytically to $u=0$ with positive definite value $B_0$ on $\cA$. For $n+\ell$ even its blocks are
+\begin{equation}\label{eq:coeff}
+     P_n B_0 P_\ell
+       = P_n [t^{(n+\ell)/2}]\widetilde J(t) P_\ell.
+\end{equation}
+Blocks with odd $n+\ell$ vanish. Square brackets denote Taylor coefficient extraction.
+\end{lemma}
+
+\begin{proof}
+Write $A_a(s)=E(s)^{-1}L_a(s)E(s)$. Iterating the integral equation after removing the drift gives
+\[
+ \widetilde J(t)=\sum_{k\ge0} t^k \sum_{\symbf a}
+  \int_{\Delta_k} \vk{W_{\symbf a}(t,x)}
+                      \vb{W_{\symbf a}(t,x)}\,dx ,
+\]
+where $0<x_1<\cdots<x_k<1$ on $\Delta_k$ and
+\[
+ W_{\symbf a}(t,x)=A_{a_k}(t x_k)\cdots A_{a_1}(t x_1).
+\]
+The zero-jump term is $\vk I\vb I$. Boundedness of $A_a$ on a compact time interval and the volume $1/k!$ give norm convergence. A vector orthogonal to the range is orthogonal to each word throughout the open simplex by continuity and nonnegativity. Analytic continuation in the $k$ times makes this equivalent to orthogonality to each Taylor coefficient at the origin. Every product occurs as one such coefficient. This proves the range assertion even outside the initial convergence disk.
+
+In $u^k W_{\symbf a}(u^2,x)$ the coefficient of $u^n$ belongs to $V_n$. Its component in $P_n$ is
+\[
+  \sum_{k+2|\symbf j|=n}x_1^{j_1}\cdots x_k^{j_k}
+       P_n\vk{D_{a_kj_k}\cdots D_{a_1j_1}} .
+\]
+Each scaled projected component therefore has a removable singularity. To compute any finite Taylor coefficient of $\widetilde J$ one needs only finitely many $k$, as the tail from $k>K$ is $O(t^{K+1})$. This proves analyticity after scaling and \eqref{eq:coeff}.
+
+The limiting quadratic form is a sum of integrals of absolute squares of polynomials formed from the last display. If it vanishes on $z\in\cA$, each polynomial vanishes on its open simplex. Its distinct monomials show that $P_n z$ is orthogonal to all products of weight exactly $n$. It is already orthogonal to $V_{n-1}$. Thus $P_nz=0$ for all $n$, including $n=0$ by the zero-jump term.
+\end{proof}
+
+\section{The leading semidefinite program}\label{sec:lead}
+
+Use $\Tr_{\rm out}$ for the partial trace over the first factor. Sandhu's fixed-channel formula \cite[Theorem 2.3 and Lemma 3.3]{San}, in our tensor order, reads
+\begin{equation}\label{eq:fixed}
+ \frac1{\beta}=
+ \min_{\substack{\Tr C=1\\ \ran(C\otimes I)\subseteq\ran J}}
+     \norm{\Tr_{\rm out}\bigl[(C\otimes I)^* J^+ (C\otimes I)\bigr]}_\infty ,
+\end{equation}
+where $+$ denotes the Moore--Penrose inverse and an empty minimum means infinity. Complex $C$ are convenient. Replacing $C$ by $(CC^*)^{1/2}/\Tr (CC^*)^{1/2}$ preserves feasibility and can only decrease the objective by cyclicity in the traced factor. We include a direct proof of \eqref{eq:fixed} in the appendix to specify exactly which entropy comparison is used.
+
+For $Y:\cH\to F$ define
+\[
+ H_0(Y)=\sum_n P_n(Q_n Y\otimes I),\qquad
+ \mathcal T(W)=\sum_{i,j}P_i(Q_i W Q_j\otimes I)P_j .
+\]
+Here and below a matrix with image in $F$ is viewed as an operator on $\cH$. The first map has values in $\Hom(\cH\otimes\cH,\cA)$, and
+$\mathcal T(YY^*)=H_0(Y)H_0(Y)^*$. Set
+\[
+ \alpha(\cN)=\max\{\Tr W: W\ge0,\ J\ge W\otimes I\}.
+\]
+This is the positive quantum Doeblin coefficient \cite{Hir}. It is the largest weight of a replacement channel in a convex decomposition of $\cN$. The residual Choi matrix is positive with output partial trace $(1-\Tr W)I$, which proves the interpretation.
+
+\begin{theorem}\label{th:sdp}
+Suppose $F\ne0$. The reciprocal $1/b$ in \eqref{eq:asym} is the minimum of $z$ subject to
+\begin{equation}\label{eq:sdp}
+ \Tr(Q_r Y)=1,\qquad
+ \begin{pmatrix} B_0&H_0(Y)\\ H_0(Y)^*&Z\end{pmatrix}\ge0,
+ \qquad\Tr_{\rm out} Z\le z I .
+\end{equation}
+Here $Y:\cH\to F$ and $Z=Z^*$ acts on $\cH\otimes\cH$. Moreover,
+\begin{align}
+ \alpha(\cN_t)&=t^r\bigl(a+O(\sqrt t)\bigr),\label{eq:alpha}\\
+ a&=\max\{\Tr(Q_r W): W\ge0,\ \ran W\subseteq F,\
+                         \mathcal T(W)\le B_0\}.\nonumber
+\end{align}
+Both leading constants are strictly positive. If $F=0$ both losses vanish at every positive time.
+\end{theorem}
+
+\begin{proof}
+The range in \eqref{eq:fixed} is $(E(t)\otimes I)\cA$ by Lemma~\ref{le:B}. Thus feasibility requires exactly $\ran C\subseteq E(t) F$ and unit trace. In particular there is a feasible density precisely when $F\ne0$. The same condition characterizes a nonzero positive $W$ with $W\otimes I\le J$, by rescaling a projection onto an admissible line.
+
+Take $u=\sqrt t>0$ and introduce
+\[
+ S(u)=\sum_{n\ge r}u^{n-r}Q_n,\qquad C=E(u^2)S(u)Y.
+\]
+This is a bijective change of variables onto the allowed ranges. Set
+\begin{align}
+ L_u(Y)&=\Tr(E(u^2) S(u) Y),\notag\\
+ H_u(Y)&=u^r D(u)^{-1}(S(u)Y\otimes I)
+         =\sum_{i\le n}u^{n-i}P_i(Q_nY\otimes I). \label{eq:scale}
+\end{align}
+Indeed all columns of $Q_nY\otimes I$ lie in $V_n$. The triangular sum gives the continuous limits $L_0(Y)=\Tr(Q_rY)$ and $H_0$ above.
+
+For clarity about inverses, write $J=T B(u)T^*$ where
+$T=(E(t)\otimes I)D(u):\cA\to\cH\otimes\cH$ is injective. Then $T^*J^+T=B(u)^{-1}$, as follows by taking a singular value decomposition of $T B(u)^{1/2}$. Applying this identity to $C\otimes I=u^{-r}T H_u(Y)$ yields
+\begin{equation}\label{eq:variational}
+ \frac{t^r}{\beta(\cN_t)}
+   =\min_{L_u(Y)=1} f_u(Y),\qquad
+ f_u(Y)=\norm{\Tr_{\rm out}
+     [H_u(Y)^*B(u)^{-1}H_u(Y)]}_\infty .
+\end{equation}
+The inverse in the last expression acts on the fixed space $\cA$.
+
+The essential point is coercivity, including for the layers above $r$. Suppose $H_0(Y)=0$. Orthogonality gives $P_n(Q_nY\otimes I)=0$ for each $n$. Its columns therefore belong to $V_{n-1}$, so every column of $Q_n Y$ belongs to $F_{n-1}$, and $Q_n Y=0$. Thus $H_0$ is injective. In finite dimension, for small $u\ge0$ there are positive constants $c,C'$ such that
+\[
+  c\norm Y_{\frob}^2\le f_u(Y)\le C'\norm Y_{\frob}^2,\qquad
+  |f_u(Y)-f_0(Y)|\le C'u\norm Y_{\frob}^2 .
+\]
+For the lower bound use the full trace divided by $d$. The other estimates follow from \eqref{eq:scale} and analyticity of $B(u)^{-1}$.
+
+As $L_0$ is nonzero, a fixed test matrix rescaled by its $L_u$ value bounds the minima uniformly. All minimizers consequently remain bounded. Dividing a minimizer at zero by its $L_u$ value, and conversely dividing a minimizer at $u$ by its $L_0$ value, changes the objectives by $O(u)$. This proves convergence with error $O(u)$ to a strictly positive minimum. The Schur complement gives \eqref{eq:sdp}.
+
+For $\alpha$, factor the candidate output as $t^r E S Y Y^* S^* E^*$, with the same notation as in \eqref{eq:scale}. Feasibility is precisely $H_u(Y)H_u(Y)^*\le B(u)$. The objective divided by $t^r$ is $\norm{ESY}_{\frob}^2$. Feasible $Y$ are bounded uniformly by injectivity. On bounded sets the constraint and objective matrices change by $O(u)$. Since $B_0$ is positive definite, multiplying a feasible $Y$ by $1-Ku$ for a sufficiently large fixed $K$ makes it feasible for the other problem, in both directions. The limiting maximum is positive by a small test matrix in layer $r$. Setting $W=YY^*$ proves \eqref{eq:alpha}.
+\end{proof}
+
+\subsection{Termination and effective calculation}
+
+For constant $G,L_a$ one has $D_{aj}=(-\ad_G)^j L_a/j!$, where $\ad_G M=[G,M]$. Then
+\begin{equation}\label{eq:rec}
+            V_{n+1}= V_n+\sum_a L_a V_n+[G,V_{n-1}]
+               \qquad(n\ge0).
+\end{equation}
+The right side lies in the left by the product rule. For the converse take any nonempty product. A leftmost factor of derivative order zero gives the middle term. If it is $[G,A]$, write $[G,A]B=[G,AB]-A[G,B]$. The first summand is covered and the second has smaller derivative order in its leftmost factor. Induction proves the identity. Two consecutive steps without growth force termination. Unless the algebra is scalar the first step increases dimension, and at most $d^2-1$ increases are possible. Thus its last increase occurs by weight $2d^2-3$. For analytic coefficients a single jump $t^j L$ with nonscalar $L$ can delay the first increase to $2j+1$. Even deciding whether the algebra is scalar then requires information beyond a prescribed jet. If the algebra is given, stop on first reaching it.
+
+Once $V_n$ are known, $F_n$ are kernels of linear maps. The coefficients in \eqref{eq:coeff} can be read off from the ordinary exponential series for the $d^2$ by $d^2$ generator and from $e^{-tG}$, through the last weight. These operations, subspace projections, and \eqref{eq:sdp}--\eqref{eq:alpha} have polynomial arithmetic size in the explicit time-independent input. For rational real and imaginary parts one can keep a basis of independent, unnormalized columns at each step in \eqref{eq:rec}. Each column is formed by at most $O(d^2)$ successive multiplications or commutators with input matrices. Clearing a common input denominator shows that their bit lengths are polynomial, as are those of the Taylor coefficients and the resulting projections by determinant bounds. One may extend $B_0$ by zero on $\cA^\perp$ in the block inequality to avoid an orthonormal change of coordinates. This is a size bound for the programs, independent of numerical conditioning.
+
+\subsection{When a common output direction exists}
+
+The following algebraic description clarifies why convergence to a unique limiting state alone does not suffice. Simple factors refer to the action of the concrete unital algebra $\cA$ on $\cH$.
+
+\begin{proposition}\label{pr:alg}
+$F\ne0$ exactly when $\cH$ has a unique minimal nonzero invariant subspace $S$ and $S$ does not occur as a simple factor of $\cH/S$. In that case $F=S$.
+\end{proposition}
+
+\begin{proof}
+If $v\in F$ then $Av\in F$ for all $A\in\cA$, and every nonzero invariant subspace contains $v$ by applying a suitable $vx^*$. Consequently nonzero $F$ is the unique minimal subspace. Its orthogonal projection belongs to $\cA$ and acts as identity on $F$ and zero on the quotient, ruling out an isomorphic factor there.
+
+Conversely take a composition series beginning with $S$. On each simple factor the image of $\cA$ is the full matrix algebra by Burnside's theorem. For completeness, on an irreducible complex module $U$ arbitrary images of independent vectors $u_1,\ldots,u_k$ can be prescribed simultaneously. This holds for $k=1$ by irreducibility. If the orbit subspace of the tuple projects onto $U^{k-1}$, the kernel in the last coordinate is zero or all of $U$. In the zero case the last coordinate is a module map from $U^{k-1}$ to $U$. Each component is scalar, since an endomorphism has an eigenvalue and its eigenspace is invariant. Applying this relation to the identity contradicts independence. This proves the assertion by induction.
+
+The kernels of the actions on nonisomorphic factors are thus distinct maximal two-sided ideals, since a full matrix algebra has just one simple module up to isomorphism. The latter fact follows by applying the matrix units to any nonzero vector in the image of the first diagonal unit. For each factor above $S$ its kernel and the kernel on $S$ sum to $\cA$. Choose an element acting as identity on $S$ and zero on that factor. Their product acts as identity on $S$ and lowers the quotient filtration. A sufficiently high power $p$ has image $S$ and restricts to the identity there.
+
+Now $p\cA\subseteq\Hom(\cH,S)$ is stable under all left multiplications by $\End(S)$ and has zero common kernel. Indeed that kernel is invariant and meets $S$ trivially. Left multiplication by matrix units isolates any row and puts it in any position. The rows span the full dual by the kernel statement. Hence $p\cA=\Hom(\cH,S)$, giving $S\subseteq F$.
+\end{proof}
+
+\section{Two coherent drives}
+
+Set $E_{ij}=\ket i\bra j$ in dimension two, $X=E_{01}+E_{10}$ and $Z=E_{00}-E_{11}$. In both examples $G=-i\nu X/2-L^*L/2$ with real $\nu\ne0$. The computation uses the limiting program even though the channel at zero has Choi rank one.
+
+\subsection{Decay and the cost of fixing the center too early}
+
+For $L=E_{01}$ write $c=-i\nu/2$. With $\nu=0$ the interaction algebra is $\spn\{I,E_{01}\}$ and contains no full row in any output direction. This proves the undriven assertion in the introduction. With the drive on, the successive new unit vectors in matrix space are
+\[
+\begin{array}{c|cccc}
+ n&0&1&3&5\\ \hline
+ \text{direction}& I/\sqrt2&E_{01}&Z/\sqrt2&E_{10}.
+\end{array}
+\]
+Indeed $D_{11}=cZ-E_{01}/2$ and the $E_{10}$ entry of $D_{12}$ is $-c^2$. Products through weight four remain upper triangular. Thus $r=3$, $F_3=\C e_0$ and $F_5=\C^2$.
+
+Only the one-jump word contributes to the limiting matrix on the last three directions. Products with at least three jumps of weight at most five are upper triangular, and the three-jump term at weight three is zero. In the indicated order the block is the Gram integral of the column
+\[
+                    w(x)=(1,\sqrt2\,c x,-c^2 x^2)^{\mathsf T},
+                      \qquad 0<x<1 .
+\]
+Write $Y=e_0 f^*+e_1 g^*$. The trace condition is $f^*e_0=1$. On $v\otimes e_0$, the coordinates of $H_0(Y)$ in this block are $(0,f^*v/\sqrt2,g^*v)^{\mathsf T}$. On $v\otimes e_1$ they vanish. Hence the operator norm after partial trace is the sum of the inverse Gram costs over an orthonormal basis of $v$.
+
+Minimizing over the last coordinate uses the inverse of the first two principal coordinates of the Gram matrix. Equivalently one residualizes $\sqrt2\,c x$ against constants, obtaining squared norm $2|c|^2/12$. The optimized objective is $3\norm f^2/|c|^2$. Taking $f=e_0$ yields
+\[
+                             b=|c|^2/3=\nu^2/12.
+\]
+Fixing $g=0$ would instead give $48/|c|^2$ for the minimum. Indeed the middle diagonal entry of the inverse of $(1/(i+j+1))_{0\le i,j\le2}$ is $192$. The missing row has size $t$ in the unscaled center and changes the predicted leading loss by a factor of sixteen.
+
+\subsection{Dephasing and an even power}
+
+For $L=Z$ put $Y_{\rm P}=i(E_{10}-E_{01})$. The interaction jump is $Z\cos(\nu s)+Y_{\rm P}\sin(\nu s)$. The successive directions are $I,Z,Y_{\rm P},X$ at weights $0,1,3,4$. The orthogonal complement at weight three is spanned by the invertible $X$, so $F_3=0$. At weight four the two-jump product has first $X$ coefficient $i\nu(x_2-x_1)$ in its term of degree one in time. There is no coupling to weight zero since zero jumps give the constant identity. The entry of $B_0$ on $X/\sqrt2$ is
+\[
+           2\nu^2\int_0^1\int_0^{x_2}(x_2-x_1)^2\,dx_1\,dx_2
+             =\nu^2/6.
+\]
+Only $Q_4=I$ contributes. The partial trace of
+$(Y^*\otimes I)P_4(Y\otimes I)$ has norm $\norm Y_\infty^2/2$ because $X$ is unitary. Minimizing $\norm Y_\infty$ under $\Tr Y=1$ gives $1/2$. Thus $b=4\nu^2/3$.
+
+\section{A half-integer correction}\label{sec:four}
+
+On the four labels $0,1,2,3$ use one jump $E_{ji}$ for each directed edge $i\to j$ in
+\[
+            0\to2,\quad 0\to3,\quad 1\to3,\quad 2\to1,\quad 3\to0,
+\]
+and the four diagonal jumps $E_{ii}$. Take zero Hamiltonian. The diagonal evolves by the continuous-time walk with these unit edge rates. Write $p_{ji}(t)$ for its transition probabilities. Off-diagonal matrices $E_{ij}$ decay by the factor $v_i v_j$, where $v_i=\exp(-(\deg^+(i)+1)t/2)$. The graph is strongly connected and the coherences decay, so the semigroup is primitive.
+
+The Choi matrix is diagonal on the off-diagonal matrix units with entries $p_{ji}$ and has block
+\[
+             B_{\rm diag}=vv^*+\operatorname{diag}(p_{ii}-v_i^2)
+\]
+on the diagonal units. Each $p_{ii}-v_i^2=t+O(t^2)$, so $\norm{B_{\rm diag}^{-1}}_\infty=O(t^{-1})$. In \eqref{eq:fixed} a density center can be averaged over diagonal unitary conjugations by covariance and convexity. Convexity follows by testing the output partial trace against unit vectors, which gives a supremum of positive quadratic forms. With diagonal entries $x_j$ the resulting formula is
+\begin{equation}\label{eq:graph}
+ \frac{1}{\beta}=\min_{x_j\ge0,\ \sum x_j=1}
+   \max_i\left\{ x_i^2(B_{\rm diag}^{-1})_{ii}
+                         +\sum_{j\ne i}\frac{x_j^2}{p_{ji}}\right\}.
+\end{equation}
+
+The distance matrix with sources indexing rows is
+\[
+ \begin{pmatrix}0&2&1&1\\2&0&3&1\\3&1&0&2\\1&3&2&0\end{pmatrix}.
+\]
+Each shortest path between distinct vertices is unique. A distance $k$ gives probability $t^k/k!+O(t^{k+1})$. Scale \eqref{eq:graph} by $t^2$, put $u=\sqrt t$, write $x_j=u y_j$ for $j<3$ and $x_3=z$. Taking $x_3=1$ bounds the scaled minimum. The three distance-three pairs then bound all the $y_j$ at a minimum. On bounded sets the scaled objective differs by $O(u^2)$ from
+\[
+ \max\{ 2z^2+6y_0^2,\ 6y_1^2,\ 6y_2^2\},
+ \qquad z+u(y_0+y_1+y_2)=1 .
+\]
+The first form comes from source 2, the others from 3 and 1. The omitted source 0 contributes $O(u^2)$. The same boundedness holds for minimizers of this simpler problem.
+
+Under the three quadratic bounds by one the largest value of the linear expression is
+$\sqrt{1/2+u^2/6}+2u/\sqrt6$, by Cauchy--Schwarz with equality and independent choices of $y_1,y_2$. Homogeneity makes the minimum its inverse square. Consequently
+\[
+              \beta(\cN_t)=t^2\left(\frac12+\frac2{\sqrt3}\sqrt t+O(t)\right).
+\]
+Two output directions can take mass of order $\sqrt t$ without competing with the active constraint at source 2. This is the origin of the correction.
+
+\section{Sparse Pauli descriptions}\label{sec:hard}
+
+Let $H$ be a binary $n$ by $m$ matrix of full row rank with nonzero columns $h_j$. Consider the $n$-qubit generator
+\begin{equation}\label{eq:pauli}
+ \cL(\rho)=\sum_{j=1}^m
+   \bigl(X^{h_j}\rho X^{h_j}+Z^{h_j}\rho Z^{h_j}-2\rho\bigr).
+\end{equation}
+The superscript denotes a tensor product with the indicated Pauli operator at the ones of $h_j$ and identity elsewhere. Repeated columns are counted with multiplicity. Each summand generates a mixture of Pauli conjugations. Full row rank ensures that the generated labels fill the Pauli group modulo phases. In particular these semigroups converge to uniform replacement.
+
+For $s\in\mathbb F_2^n$ let
+\[
+ \ell_s=\min_{He=s}|e|,\qquad
+ m_s=\#\{e:He=s,\ |e|=\ell_s\},\qquad R=\max_s\ell_s ,
+\]
+where $|e|$ is Hamming weight. The maximum is the covering radius of $\ker H$ since errors with syndrome $s$ form one coset. Put $q=(1-e^{-2t})/2$ and
+\[
+ p_s=\sum_{He=s}q^{|e|}(1-q)^{m-|e|}.
+\]
+
+\begin{proposition}\label{pr:pauli}
+For \eqref{eq:pauli} one has
+\[
+ \beta(e^{t\cL})=\left(\frac{4^n}{\sum_s 1/p_s}\right)^2,\qquad
+ r=2R,\qquad b=\left(\frac{4^n}{\sum_{\ell_s=R}1/m_s}\right)^2.
+\]
+\end{proposition}
+
+\begin{proof}
+The conjugation maps commute even when the Pauli matrices anticommute. Each jump has odd parity with probability $q$, independently. Thus the label $(s,s')$ has probability $p_s p_{s'}$. For an orthogonal unitary basis with probabilities $w_j$, the Choi eigenvectors are normalized vectorized unitaries and the eigenvalues are $d w_j$. Taking the normalized trace of the partial trace objective in \eqref{eq:fixed} gives $(\sum_j w_j^{-1})\Tr C^2/d^3$ for a density $C$. This is at least $(\sum_j w_j^{-1})/d^4$, with equality in the norm bound at $I/d$. This is Sandhu's inverse-probability formula \cite[Theorem 10.1]{San}. Apply it with $d=2^n$ and $p_s=m_s t^{\ell_s}(1+O(t))$.
+\end{proof}
+
+\begin{theorem}\label{th:hard}
+For the paired generators \eqref{eq:pauli}, deciding $r\le k$ is in polynomial time if the maximum row weight or the maximum column weight of $H$ is at most two. With both bounded by three it is $\PP$-complete, and distinguishing $r\le k$ from $r>(1+c)k$ is $\PP$-hard for some fixed $c>0$.
+
+There are an absolute $t_*>0$ and an $\epsilon_*>0$ such that estimating
+\[
+                    -\frac1n\log_2\beta(e^{t_*\cL})
+\]
+to additive error $\epsilon_*$ is $\PP$-hard under the same bounds of three. The time can be specified by a fixed dyadic parity probability. In particular the hardness reduction does not require a time which shrinks with system size.
+\end{theorem}
+
+\begin{proof}
+For membership test whether every syndrome has a representative of weight at most $\lfloor k/2\rfloor$. Both strings have polynomial length. For hardness and the low-weight algorithms use the binary covering-radius theorem of Battaglioni and Marinelli \cite[Theorem 1]{BM}. Their inputs allow dependent rows. Retain a maximal independent subset of rows. The kernel is unchanged and weights do not increase. Removing zero columns preserves the radius, since the corresponding coordinates of a codeword are free. The rank-zero case is trivial and can be handled before reduction. Proposition~\ref{pr:pauli} doubles the radius and the threshold. This proves the first part. The hardness statements use the exact and gap parts of the cited coding theorem.
+
+For the fixed-time assertion take $q=2^{-L}$ with $L\ge2$ an integer to be chosen. Every syndrome has probability at least $q^R(1-q)^m$, and one at distance $R$ has probability at most $2^m q^R$. Hence
+\[
+       2^{-m}q^{-R}\le \sum_s p_s^{-1}
+                          \le 2^n q^{-R}(1-q)^{-m}.
+\]
+Since $m\le3n$, it follows that
+\begin{equation}\label{eq:gap}
+ \left|-\frac1n\log_2\beta(e^{t_*\cL})-\frac{2LR}{n}\right|\le 10,
+            \qquad t_*=-\tfrac12\log(1-2q).
+\end{equation}
+The all-ones syndrome requires at least $n/3$ columns. A covering-radius gap instance with threshold $h<n/3$ therefore cannot be a yes instance. For $h\ge n/3$ the centers of the two bounds at $h$ and $(1+c)h$ differ by at least $2Lc/3$. Take any fixed rational gap smaller than the cited one for $c$, and $L>36/c$. Even an additional unit of error in \eqref{eq:gap} leaves disjoint decision intervals. This proves the claim with $\epsilon_*=1$.
+\end{proof}
+
+The two input models in Theorems~\ref{th:main} and \ref{th:hard} differ exponentially in size. Each jump in the hard instances acts on at most three qubits, each qubit occurs in at most six jumps, and every rate is one. The observable in \eqref{eq:gap} resolves exponentially small losses on a logarithmic scale. An additive constant estimate of $\beta$ itself would not give this conclusion.
+
+\appendix
+\section{A hyperplane proof of the fixed-channel identity}\label{ap:fixed}
+
+The identity \eqref{eq:fixed} is Sandhu's. Our proof also gives a bound in terms of the input dimension. In this appendix we allow a channel from $\C^d$ to $\C^m$, $d\ge2$. The center acts on the output and the identity in $C\otimes I$ acts on the input. All inverses of output states are restricted to the support of $\cN(I)$, tensored with the memory when appropriate.
+
+\begin{proposition}
+The supremum in \eqref{eq:def} can be approached with memory dimension $d^2$ and with both local marginals unchanged. Thus, in combination with \cite[Theorem 2.3]{San}, dimension $\min\{d^2,m^2+1\}$ suffices.
+\end{proposition}
+
+We prove the proposition and the identity together.
+
+\subsection{The upper bound on retention}
+
+Fix linearly independent Kraus matrices $K_j$, form the matrix $L$ with columns $\vk{K_j}$ and put $J=LL^*$. For now let $C$ be a complex matrix with $\ran(C^*\otimes I)\subseteq\ran J$, without a trace constraint. Define $U_j$ by the columns of
+\[
+                   (J-C\otimes I)J^+L .
+\]
+Then for any input matrix $X$,
+\begin{equation}\label{eq:cross}
+           \sum_j U_j X K_j^* =\cN(X)-C\Tr X .
+\end{equation}
+Indeed the cross Choi matrix obtained by multiplying the displayed column matrix by $L^*$ is $J-C\otimes I$. The same equation holds with $U_j,K_j$ interchanged when $C$ is Hermitian. For an input density $\tau$ put
+\begin{align}
+ g(\tau,C)&=\sum_j\Tr U_j\tau U_j^*
+   =1-2\Re\Tr C+\Tr C Q_\tau C^*,\label{eq:gcost}\\
+ Q_\tau&=\left.P\Tr_{\rm in}\big[J^+(I\otimes\tau^{\mathsf T})\big]P\right|_{\mathcal F},
+ \quad
+ \mathcal F=\{b\in\C^m:b\otimes\cH\subseteq\ran J\},\qquad
+ P=\operatorname{proj}_{\mathcal F} .\notag
+\end{align}
+Here $\mathcal F$ concerns the fixed channel. Admissibility means $C=CP$. Formula \eqref{eq:gcost} follows by taking the product of the column matrix with its adjoint and testing against $I\otimes\tau^{\mathsf T}$. The compression $Q_\tau$ is positive definite on $\mathcal F$ even if $\tau$ is singular, by the positive lower bound of $J^+$ on its range.
+
+For a faithful state $\sigma=SS^*$ and $s>0$, set
+$\mathcal R_\sigma X=X\sigma$, $\mathcal L_\sigma X=\sigma X$. The elementary least-norm identity
+\begin{equation}\label{eq:metric}
+ \ip X{(\mathcal R_\sigma+s\mathcal L_\sigma)^{-1}X}_{\frob}
+  =\min_{X=A S^*+\sqrt s\, S B}
+                       (\norm A_{\frob}^2+\norm B_{\frob}^2)
+\end{equation}
+holds for rectangular factors too. The map from $(A,B)$ to the constraint has product with its adjoint equal to $\mathcal R_\sigma+s\mathcal L_\sigma$. This proves the identity by singular value decomposition.
+
+Use this formula on the joint space, suppressing the identities on $R$. For a Hermitian admissible $C$ and a tangent $X$ with $\Tr_{\rm in} X=0$ (tracing the noisy input), take
+\[
+ S'=[K_jS]_j,\qquad A'=[U_j A]_j,\qquad
+ B'=\operatorname{col}_j(BU_j^*).
+\]
+Then $S'S'^*=\cN_R\sigma$ and $A'S'^*+\sqrt s\,S'B'=\cN_R X$ by \eqref{eq:cross} and its exchanged version. The cost is multiplied by at most
+$\norm{\sum_j U_j^*U_j}_\infty=\max_\tau g(\tau,C)$.
+
+Integrating \eqref{eq:metric} against $ds/(1+s)$ gives the entropy Hessian
+\[
+ \mathcal G_\sigma(X)=\sum_{i,j}|X_{ij}|^2
+                \frac{\log\lambda_i-\log\lambda_j}{\lambda_i-\lambda_j}
+\]
+in an eigenbasis of $\sigma$, with the derivative on the diagonal. This follows by scalar integration. Differentiation of $\Tr\sigma\log\sigma$ twice gives the same form, for example by the resolvent formula for the logarithm. For $X=\rho-\sigma$ the identity
+\[
+       D(\rho\Vert\sigma)=\int_0^1(1-v)\mathcal G_{\sigma+vX}(X)\,dv
+\]
+now transfers the bound to the entropy ratio. For singular pairs with finite denominator mix both states with the same small amount of the normalized identity. They keep equal marginals and both divergences converge. Indeed along either segment the same integral at mixing parameter $h$ has tangent $(1-h)X$ and a base matrix bounded below by $1-h$ times its unmixed value. The inverse form on the original support is thus bounded by $1/(1-h)$ times the original one. On the open segment the integrand converges on that support, as is also seen by a block Schur complement (the added diagonal block and the off-diagonal blocks are of order $h$). The unmixed integral follows on its support by first stopping short of the endpoint and taking the limit. This proves the extension.
+
+\subsection{A matching family with a common memory marginal}
+
+Let $\tau=aa^*$ be a faithful input density, with $a$ square and invertible. Take $d^2-1$ matrices $S_r$ forming an orthonormal basis of $a^\perp$ in Hilbert--Schmidt space. Stack them into $S$ with entries $S_{ri,\mu}=(S_r)_{i\mu}$. This matrix has full column rank. Otherwise $d^2-1$ independent matrices would kill a common nonzero vector and lie in a space of dimension $d(d-1)$. The extra memory line, placed first, carries the block row $x=aS^*$. Its physical trace against each memory column is $\Tr(aS_r^*)=0$.
+
+Consider the base and the tangent
+\[
+       \sigma_\eps=\begin{pmatrix}\eps I&0\\0&SS^*+\eps I\end{pmatrix},
+       \qquad X=\begin{pmatrix}0&x\\x^*&0\end{pmatrix}.
+\]
+Normalize the base and $\sigma_\eps+hX$ by their common trace. For fixed $\eps>0$, sufficiently small real $h$ gives states with both marginals unchanged. Indeed the tangent vanishes on tracing out the memory as well, since its blocks lie off the memory diagonal. As $h\to0$ the ratio tends to the ratio of the two entropy Hessians. Normalization cancels.
+
+For a positive block $T$ and a row $y$ killing $\ker T$, the contribution of the two off-diagonal blocks in the Hessian at $\operatorname{diag}(\eps A,T+\eps B)$, divided by $2\log(1/\eps)$, tends to $\Tr y T^+ y^*$ when $A,B$ are fixed positive definite matrices. Indeed positive limiting eigenvalues give the inverse weights. The small eigenspace of $T+\eps B$ has projection onto $\ran T$ of order $O(\eps)$, by the eigenvalue equation and the positive gap on $\ran T$. Its squared matrix elements contribute $O(\eps^2)$ times weights of order $1/\eps$. This justifies the limit with no commuting assumption.
+
+At the input the limiting value is $\Tr x(SS^*)^+ x^*=1$. At the output put $S'=[K_jS]_j$ with memory identities on the large block and $a'=[K_ja]_j$. The off-diagonal row is $y=a'S'^*$, so the limiting value is
+\[
+                 \Tr y(S'S'^*)^+ y^*=\min_{ZS'^*=y}\norm Z_{\frob}^2 .
+\]
+We identify every possible lift in this minimum. Write $Z=[Z_j]_j$. For each pair of output indices $b,c$, the equation says that the matrix with entries
+\[
+         \sum_j (K_j a-Z_j)_{b\mu}\overline{(K_j)_{ci}}
+                             \quad\text{in position }(i,\mu)
+\]
+is orthogonal to all $S_r$. It is therefore $C_{bc}a$ for some scalar $C_{bc}$. Multiplying in the $\mu$ index by $a^{-1}$ shows that the column matrix with columns $\vk{Z_j a^{-1}}$ has product with $L^*$ equal to $J-C\otimes I$. This forces $C=CP$, and independence of the Kraus matrices forces $Z_j=U_j a$. Conversely every such $C$ works. The limiting retention is exactly $\min_C g(\tau,C)$.
+
+\subsection{Matching the optimizations}
+
+If $\mathcal F=0$ the last minimum is one. Otherwise completing the square in \eqref{eq:gcost} gives $1-\Tr Q_\tau^{-1}$, attained at $C=Q_\tau^{-1}$ extended by zero. Continuity permits arbitrary $\tau$ by limits of faithful states. Let $\tau_*$ minimize $\Tr Q_\tau^{-1}$ and write $C_*=Q_{\tau_*}^{-1}$. The nonnegative directional derivative toward any $\tau$ gives
+\[
+                 \Tr C_* Q_\tau C_* \le \Tr C_* .
+\]
+Hence the upper bound $\max_\tau g(\tau,C_*)$ agrees with the limiting lower bound $1-\Tr C_*$. Finally $C_*/\Tr C_*$ is feasible in \eqref{eq:fixed} with objective at most $1/\Tr C_*$. Every feasible matrix in \eqref{eq:fixed} has objective at least this large by testing at $\tau_*$ and applying Hilbert--Schmidt Cauchy--Schwarz to the trace with weights $Q_{\tau_*}$ and $Q_{\tau_*}^{-1}$ (use the adjoint of the feasible matrix in \eqref{eq:gcost}). This proves the formula.
+
+\section*{Acknowledgment}
+Astra, the OpenAI Codex assistant, chose the question, developed the weighted filtration and the limiting optimization, derived the examples and reduction, and wrote the proofs, checks and manuscript. The project first led Astra to the fixed-channel formula. A further search located Sandhu's earlier proof and his questions on noise generators, which became the starting point of this work. The appendix gives the separate derivation used here. The accompanying finite checks cover examples and small instances. The proofs are mathematical arguments without a Lean formalization in this version.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{BM} M. Battaglioni and F. Marinelli.
+Hardness and inapproximability of the covering radius for LDPC codes.
+\href{https://arxiv.org/abs/2611.22617}{arXiv:2611.22617v1}, 2026.
+\bibitem{FM} F. Fagnola and C. Mora.
+On the relationship between a quantum Markov semigroup and its representation via linear stochastic Schroedinger equations.
+\href{https://arxiv.org/abs/1405.6374}{arXiv:1405.6374}, 2014.
+\bibitem{Hejump} Z. He.
+Finite quantum-jump supports decide driven Lindblad relaxation.
+\href{https://doi.org/10.5281/zenodo.24699444}{Zenodo 24699444}, 2026.
+\bibitem{Hepower} Z. He.
+Sharp short-time powers of complete quantum entropy contraction.
+\href{https://doi.org/10.5281/zenodo.25066040}{Zenodo 25066040}, 2026.
+\bibitem{Hir} C. Hirche.
+Quantum Doeblin coefficients: A simple upper bound on contraction coefficients.
+\href{https://arxiv.org/abs/2405.00105}{arXiv:2405.00105}, 2024.
+\bibitem{HGNW} C. Hirche, I. George, T. Nuradha and M. M. Wilde.
+Conditional contraction coefficients and their applications to quantum networks.
+\href{https://arxiv.org/abs/2608.27171}{arXiv:2608.27171v1}, 2026.
+\bibitem{San} H. Sandhu.
+Exact reference-assisted entropy contraction from the Choi matrix.
+Version 1.0, 14 November 2026.
+\href{https://doi.org/10.5281/zenodo.24218265}{Zenodo 24218265}.
+\end{thebibliography}
+\end{document}
