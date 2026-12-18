@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -43,14 +39,20 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \hypersetup{pdftitle={The first loss of relative entropy under quantum Markov evolution},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries The first loss of relative entropy under quantum Markov evolution\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries The first loss of relative entropy\\ under quantum Markov evolution\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 13 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-
 How rapidly does a quantum channel begin to erase distinguishability when the two inputs have the same marginal on an arbitrary quantum memory? We compute the first nonzero term of the optimal loss for finite-dimensional Lindblad evolution, including analytic time dependence. Give each jump weight one and each time derivative in the interaction picture weight two. The power is the first weight at which the span of products contains every matrix with image in some fixed line. The coefficient is a finite semidefinite program on the successive orthogonal differences of these spans. A driven two-level atom shows why the calculation needs directions of weight higher than the first sufficient weight. A four-state example has a nonzero half-integer correction. For sparsely specified Pauli generators the power has a sharp complexity transition, and at one fixed positive time even the normalized logarithmic loss is hard to approximate. These results address the noncommuting and succinct-generator questions following Sandhu's formula for Weyl jumps.
 
 \section{The information lost in a short time}
